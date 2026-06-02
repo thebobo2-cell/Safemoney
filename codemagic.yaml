@@ -11,8 +11,9 @@ workflows:
     triggering:
       events:
         - push
-      branches:
-        - main
+      branch_patterns:
+        - pattern: 'main'
+          include: true
     scripts:
       - name: Décodage de la clé de signature (debug.keystore)
         script: |
