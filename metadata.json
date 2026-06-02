@@ -1,0 +1,6 @@
+{
+  "name": "Safemoney",
+  "description": "Application premium de suivi de dépenses sécurisée et 100% locale.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
