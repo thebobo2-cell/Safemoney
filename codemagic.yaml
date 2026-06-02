@@ -1,0 +1,42 @@
+# Configuration de build Codemagic pour Safemoney
+# Pour en savoir plus : https://docs.codemagic.io/yaml/building-a-native-android-app/
+
+workflows:
+  android-build:
+    name: Safemoney - Compilation Android APK
+    max_build_duration: 120
+    instance_type: mac_mini_m1 # Instance standard supportant Android (vous pouvez également utiliser 'linux')
+    environment:
+      java: 17
+    triggering:
+      events:
+        - push
+      branches:
+        - main
+    scripts:
+      - name: Décodage de la clé de signature (debug.keystore)
+        script: |
+          if [ -f debug.keystore.base64 ]; then
+            echo "Décodage du fichier debug.keystore..."
+            # Décode la clé stockée en Base64 pour signer l'APK debug
+            base64 --decode debug.keystore.base64 > debug.keystore
+          else
+            echo "Aucun fichier debug.keystore.base64 disponible."
+          fi
+      - name: Génération du Gradle Wrapper
+        script: |
+          # On génère le Gradle Wrapper localement pour garantir la portabilité globale
+          gradle wrapper
+          chmod +x gradlew
+      - name: Compilation de l'APK (Debug)
+        script: |
+          ./gradlew assembleDebug
+    artifacts:
+      - app/build/outputs/apk/debug/*.apk
+    publishing:
+      email:
+        recipients:
+          - ivaniragi2020@gmail.com
+        notify:
+          success: true
+          failure: true
